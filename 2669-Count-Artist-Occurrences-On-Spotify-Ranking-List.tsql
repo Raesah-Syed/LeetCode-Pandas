@@ -1,0 +1,3 @@
+SELECT artist,count(id) as occurrences FROM spotify
+group by artist
+order by occurrences desc, artist
