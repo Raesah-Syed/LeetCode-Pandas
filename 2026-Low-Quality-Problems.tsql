@@ -1,0 +1,5 @@
+with x as (
+    SELECT problem_id, (likes*100.0)/(likes+dislikes) as c
+FROM Problems)
+select problem_id from x where c<60
+order by problem_id
