@@ -1,0 +1,8 @@
+import pandas as pd
+from datetime import datetime
+
+def count_valid_users(purchases: pd.DataFrame, start_date: datetime, end_date: datetime, min_amount: int) -> pd.DataFrame:
+    purchases['time_stamp']=pd.to_datetime(purchases['time_stamp']).dt.normalize()
+    p=purchases[(purchases['time_stamp']>=start_date) & (purchases['time_stamp']<end_date) & (purchases['amount']>=min_amount)]
+    r=p[['user_id']].drop_duplicates().count()
+    return pd.DataFrame({'user_cnt':r})
